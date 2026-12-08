@@ -131,7 +131,7 @@ public class {{classname}} extends AbstractOpenApiSchema{{#vendorExtensions.x-im
                     // use discriminator value for faster oneOf lookup
                     {{classname}} new{{classname}} = new {{classname}}();
                     if (discriminatorValue == null || !discriminatorValue.isJsonPrimitive()) {
-                        log.log(Level.WARNING, "Failed to lookup discriminator value for {{classname}} as `{{{propertyBaseName}}}` was not found in the payload or the payload is empty.");
+                        log.log(Level.WARNING, "Failed to lookup discriminator value for {{classname}} as `{{{propertyBaseName}}}` is missing or not a string, or the payload is not a JSON object.");
                     } else  {
                         // look up the discriminator value in the field `{{{propertyBaseName}}}`
                         switch (discriminatorValue.getAsString()) {

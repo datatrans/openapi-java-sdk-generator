@@ -87,3 +87,5 @@ The API adds response properties and enum values at any time, see "API Evolution
 - Unknown properties are kept in `getAdditionalProperties()` of the model.
 - Unknown enum values map to `UNKNOWN_TO_SDK_VERSION`. The original value is not kept, so handle this constant
   as a generic case (for example, a generic error for an unknown error `code`). Never send it in a request.
+- A new subtype value (the `type` of tokenize and detokenize responses) needs an SDK upgrade. Responses only
+  contain the types sent in the request, so this only matters once you send a new type.
