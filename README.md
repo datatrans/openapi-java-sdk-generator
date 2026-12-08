@@ -29,7 +29,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>ch.datatrans</groupId>
   <artifactId>datatrans-java-sdk</artifactId>
-  <version>2.0.15</version>
+  <version>2.1.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -39,7 +39,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "ch.datatrans:datatrans-java-sdk:2.0.15"
+compile "ch.datatrans:datatrans-java-sdk:2.1.0"
 ```
 
 ### Invoking the SDK
@@ -78,3 +78,12 @@ try {
     e.printStackTrace();
 }
 ```
+
+### API evolution
+
+The API adds response properties and enum values at any time, see "API Evolution" in the
+[API reference](https://api-reference.datatrans.ch/). The generated SDK tolerates both:
+
+- Unknown properties are kept in `getAdditionalProperties()` of the model.
+- Unknown enum values map to `UNKNOWN_TO_SDK_VERSION`. The original value is not kept, so handle this constant
+  as a generic case (for example, a generic error for an unknown error `code`). Never send it in a request.
