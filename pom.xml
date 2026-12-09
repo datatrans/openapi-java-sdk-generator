@@ -107,10 +107,13 @@
                                 ${project.basedir}/src/main/resources/openapi.json
                             </inputSpec>
                             <generatorName>java</generatorName>
+                            <!-- Overrides oneof_model.mustache, copied from the generator version above. Re-copy and re-apply the
+                                 "Datatrans override" block when upgrading the generator. -->
+                            <templateDirectory>${project.basedir}/src/main/templates</templateDirectory>
                             <configOptions>
                                 <groupId>ch.datatrans</groupId>
                                 <artifactId>datatrans-java-sdk</artifactId>
-                                <artifactVersion>2.0.15</artifactVersion>
+                                <artifactVersion>2.1.0</artifactVersion>
                                 <!-- https://stackoverflow.com/questions/56237650/use-java-time-instant-to-represent-datetime-instead-of-offsetdatetime/60641140#60641140 -->
                                 <dateLibrary>custom</dateLibrary>
                                 <snapshotVersion>false</snapshotVersion>
@@ -118,6 +121,11 @@
                                 <modelPackage>${default.package}.model</modelPackage>
                                 <invokerPackage>${default.package}.invoker</invokerPackage>
                                 <generateApiTests>false</generateApiTests>
+                                <!-- The API adds response properties and enum values without notice, see "API Evolution" in the API reference -->
+                                <disallowAdditionalPropertiesIfNotPresent>false</disallowAdditionalPropertiesIfNotPresent>
+                                <enumUnknownDefaultCase>true</enumUnknownDefaultCase>
+                                <!-- Lenient models all pass oneOf validation, so the discriminator must pick the subtype -->
+                                <useOneOfDiscriminatorLookup>true</useOneOfDiscriminatorLookup>
                                 <developerEmail>info@datatrans.ch</developerEmail>
                                 <developerName>Datatrans-Java-SDK-Generator Contributors</developerName>
                                 <developerOrganization>Datatrans AG</developerOrganization>
@@ -130,6 +138,10 @@
                                 <importMapping>LocalDate=java.time.LocalDate</importMapping>
                                 <importMapping>LocalTime=java.time.LocalTime</importMapping>
                             </importMappings>
+                            <!-- Readable name for the enumUnknownDefaultCase constant. The JSON value stays "unknown_default_open_api". -->
+                            <enumNameMappings>
+                                <enumNameMapping>unknown_default_open_api=UNKNOWN_TO_SDK_VERSION</enumNameMapping>
+                            </enumNameMappings>
                         </configuration>
                     </execution>
                 </executions>
